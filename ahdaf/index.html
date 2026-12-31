@@ -3,7 +3,7 @@
 <meta name="claude:search" content="تقويم تفاعلي لعام 2027 من أهداف: غلاف بنفسجي فيه شعاران كبيران كل صورة منهما شهر وتحته صفحة لكل شهر بالتاريخ الهجري والمناسبات والمواسم. تكتب هدفك لكل شهر وتسجّله وتضيف مواعيدك وتنزّل خلفيات وملف تقويم. Interactive 2027 Saudi calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4C0192">
 <meta name="description" content="تقويم أهداف 2027: كل شهر بصورته ومواسمه وتاريخه الهجري ومعه مكان لهدفك.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://ahdafmarketing.github.io/calendar-2027/ahdaf/"><meta property="og:title" content="سنة كلها أهداف 2027"><meta property="og:description" content="تقويم أهداف: كل شهر بصورته ومواسمه وتاريخه الهجري ومعه مكان لهدفك."><meta property="og:image" content="https://ahdafmarketing.github.io/calendar-2027/ahdaf/share.jpg?v=5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ahdafmarketing.github.io/calendar-2027/ahdaf/"><meta property="og:title" content="سنة كلها أهداف 2027"><meta property="og:description" content="تقويم أهداف: كل شهر بصورته ومواسمه وتاريخه الهجري ومعه مكان لهدفك."><meta property="og:image" content="https://ahdafmarketing.github.io/calendar-2027/ahdaf/share.jpg?v=6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
 <style>
 @font-face{font-family:Saudi;src:url(../saudi-bold.woff2);font-weight:700;font-display:swap}
@@ -135,10 +135,12 @@ dialog::backdrop{background:#160231d9}
 <details><summary id="f3"></summary><ul id="cr"></ul></details></footer>
 <dialog id="dlg" aria-labelledby="dt"><div class="in"><header><h3 id="dt"></h3><button class="x" data-a="close" aria-label="إغلاق">×</button></header><div id="db" class="fm"></div></div></dialog>
 <div id="cv" aria-hidden="true"></div><div id="say" role="status"></div>
-<script src="../data.js?v=5"></script><script src="en.js?v=5"></script>
+<script src="../data.js?v=5"></script><script src="en.js?v=6"></script>
 <script>
 {
 const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),LG=(()=>{let l=Q.get('lang');try{l?localStorage.setItem('ahdaf-lang',l):l=localStorage.getItem('ahdaf-lang')}catch{}return l==='en'})(),X=(a,e)=>LG?e:a,NM_=X('أهداف','AHDAF');
+const IM=n=>n==='01'?'img/':'../img/'; // يناير: صورة البحر خاصة بهذه النسخة
+MONTHS[0].p='البحر الأحمر في أملج';CREDITS[0]=['وكالة الأنباء السعودية (واس)','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Red_Sea%E2%80%99s_Northern_Harrat_Beach_in_Umluj,_Saudi_Arabia_(2025).jpg'];
 if(LG){HM.splice(0,12,...HM_EN);MONTHS.forEach((m,i)=>{const [n,s,p,ev]=EN[i];m.n=n;m.s=s;m.p=p;ev.forEach((x,k)=>{const y=[].concat(x);m.ev[k].t=y[0];if(m.ev[k].i)m.ev[k].i=y[1]})});document.documentElement.lang='en';document.documentElement.dir='ltr';document.body.className='en';document.title='A Year of Goals 2027';document.querySelectorAll('img[alt]').forEach(x=>x.alt='AHDAF');$x('#nav','aria-label','Navigation');$x('.x','aria-label','Close');$x('[data-a=months]','aria-label','Choose a month')}
 function $x(q,a,v){document.querySelector(q).setAttribute(a,v)}
 document.querySelectorAll('[data-a=lang]').forEach(b=>{b.textContent=X('English','العربية');b.lang=X('en','ar')});
@@ -158,7 +160,7 @@ let cur=-1,at=0,sel=MONTHS.map((m,i)=>isY&&i===NM?ND:({1:8,4:16})[i]||(m.ev.find
 const POS=LG?[[0,0],[1,0],[2,0],[0,1],[1,1],[0,2]]:[[2,0],[1,0],[0,0],[1,1],[0,1],[0,2]],R=.195;
 const mark=o=>`<svg viewBox="0 0 100 100" aria-hidden="true">${POS.map(([x,y],k)=>`<path data-n="${o+k}" d="M${x*33.33} ${y*33.33+33.33}V${y*33.33+6.5}a6.5 6.5 0 0 1 6.5-6.5H${x*33.33+33.33}Z"/>`).join('')}</svg>`;
 $('#mk').innerHTML=LG?mark(0)+mark(6):mark(6)+mark(0);
-const pcs=o=>POS.map(([x,y],k)=>{const i=o+k;return `<button class="pc${isY&&i===NM?' now':''}" data-go="${i}" style="left:${x*34}%;top:${y*34}%;--n:${i}" aria-label="${MONTHS[i].n} ${MONTHS[i].s}"><img src="img/t${p2(i+1)}.jpg?v=3" alt=""><span>${MONTHS[i].n}</span></button>`}).join('');
+const pcs=o=>POS.map(([x,y],k)=>{const i=o+k;return `<button class="pc${isY&&i===NM?' now':''}" data-go="${i}" style="left:${x*34}%;top:${y*34}%;--n:${i}" aria-label="${MONTHS[i].n} ${MONTHS[i].s}"><img src="img/t${p2(i+1)}.jpg?v=6" alt=""><span>${MONTHS[i].n}</span></button>`}).join('');
 $('#yr').innerHTML=`<div class="half">${pcs(0)}<div class="tx"><h1>${X(['سنة','كلها','أهداف'],['A year','of','goals']).map(w=>`<span>${w}</span>`).join(' ')}</h1></div></div><div class="half">${pcs(6)}<div class="tx nw" id="nw"></div></div>`;
 
 const FX=[30,30,50,50,50,22,50,50,30,50,45,50]; // مركز القص لكل صورة
@@ -188,7 +190,7 @@ MONTHS.forEach((_,i)=>{$('#g'+i).value=D.g[i]||'';goal(i)});cover();
 $('#cr').innerHTML=CREDITS.map(([a,l,u],i)=>`<li>${MONTHS[i].n}: <a href="${u}">${a}</a> <bdi>${l}</bdi></li>`).join('')+X('<li>قُصّت الصور لتناسب التصميم</li>','<li>Photos were cropped to fit the design</li>');
 
 /* الصور تُحمّل قبل الوصول إليها، والشريط يتبع الشهر الظاهر */
-const lo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const n=p2(+e.target.dataset.i+1),p=e.target.querySelector('.ph');p.style.setProperty('--im',`url(../img/a${n}.jpg)`);p.style.setProperty('--is',`url(../img/m${n}.jpg)`);lo.unobserve(e.target)}}),{rootMargin:'120% 0px'});
+const lo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const n=p2(+e.target.dataset.i+1),p=e.target.querySelector('.ph');p.style.setProperty('--im',`url(${IM(n)}a${n}.jpg)`);p.style.setProperty('--is',`url(${IM(n)}m${n}.jpg)`);lo.unobserve(e.target)}}),{rootMargin:'120% 0px'});
 const se=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cur=e.target.dataset.i==null?-1:+e.target.dataset.i;$('#nav').classList.toggle('on',cur>=0);
  document.querySelectorAll('#mk path').forEach(p=>p.classList.toggle('c',+p.dataset.n===cur));if(cur>=0)$('#mn').textContent=MONTHS[cur].n;$('meta[name=theme-color]').content=cur<0?'#4C0192':MONTHS[cur].bg}),{rootMargin:'-50% 0px -49.9% 0px'});
 S.forEach(s=>{lo.observe(s);se.observe(s)});se.observe($('#cover'));$('#tb').hidden=!isY;
@@ -210,7 +212,7 @@ async function save(name,data,b){try{if(DL)await DL.save({filename:name,data});e
 /* الخلفيات تُرسم بنفس تصميم الصفحة */
 const pic=u=>new Promise((r,j)=>{const x=new Image;x.onload=()=>r(x);x.onerror=j;x.src=u});
 async function wall(i,W,H){const m=MONTHS[i],ph=H>W,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;
- const [im,lg]=await Promise.all([pic(`../img/${ph?'m':'a'}${p2(i+1)}.jpg`),pic('../logo.svg'),document.fonts.load('700 50px Saudi','يناير 1'),document.fonts.load('400 30px Th','أحد')]);
+ const [im,lg]=await Promise.all([pic(`${IM(p2(i+1))}${ph?'m':'a'}${p2(i+1)}.jpg`),pic('../logo.svg'),document.fonts.load('700 50px Saudi','يناير 1'),document.fonts.load('400 30px Th','أحد')]);
  x.fillStyle=m.bg;x.fillRect(0,0,W,H);x.save();if(LG&&!ph)x.translate(W-W*.56,0);x.beginPath();let bw,bh;
  if(ph){bw=W;bh=H*.53;x.roundRect(0,0,bw,bh,LG?[0,0,W*.26,0]:[0,0,0,W*.26])}else{bw=W*.56;bh=H;x.roundRect(0,0,bw,bh,LG?[H*.3,0,0,0]:[0,H*.3,0,0])}
  x.clip();const s=Math.max(bw/im.width,bh/im.height),fx=ph?.5:FX[i]/100;x.drawImage(im,(bw-im.width*s)*fx,(bh-im.height*s)*.45,im.width*s,im.height*s);x.restore();
