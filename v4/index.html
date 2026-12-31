@@ -108,9 +108,9 @@ const P='#4C0192',L='#fff',SC=[[.45,0,.45,.225,L,.8],[.56,.05,.69,.25,L,.92],[.5
 const cv=$('#gl'),ph=$('#ph'),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
 const VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;varying vec2 v;uniform sampler2D I,Z,T;uniform vec2 S,O,m;uniform float zo,pu,out_,ri;
-float dep(vec2 u){return texture2D(Z,vec2(u.x,clamp(u.y,0.,1.)*.497)).r;}
+float dep(vec2 u){return texture2D(Z,vec2(u.x,min(abs(u.y),1.)*.497)).r;}
 vec2 at(float d){vec2 q=(v-.5)/(zo*(1.+d*pu))+.5;return O+q*S+m*(d-.3);}
-void main(){float d=.3;for(int k=0;k<5;k++)d=mix(d,dep(at(d)),.7);vec2 u=clamp(at(d),0.,1.);vec3 c=texture2D(I,u).rgb;
+void main(){float d=.3;for(int k=0;k<5;k++)d=mix(d,dep(at(d)),.7);vec2 u=at(d);u=min(vec2(max(u.x,0.),abs(u.y)),1.);vec3 c=texture2D(I,u).rgb;
 float a=texture2D(Z,vec2(u.x,.502+u.y*.497)).r;
 vec2 n=(v-.5)/zo+.5+m*(-.22)/S;n.y-=(1.-ri)*.3;vec4 t=(n.x<0.||n.x>1.||n.y<0.||n.y>1.)?vec4(0.):texture2D(T,n);
 c=mix(c,t.rgb/max(t.a,.001),t.a*(1.-a)*smoothstep(0.,.35,ri));
@@ -124,9 +124,10 @@ const tex=(src,f)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);g
 const img=u=>new Promise((r,j)=>{const x=new Image;x.onload=()=>(x.decode?x.decode():Promise.resolve()).then(()=>r(x),()=>r(x));x.onerror=j;x.src=u});
 const load=i=>{if(i<0||i>11||!G)return Promise.resolve();return TX[i]||=Promise.all([img(`img/${wide.matches?'':'s'}${p2(i+1)}.jpg`),img(`img/z${p2(i+1)}.jpg`)]).then(([a,z])=>TX[i].d={a:a.width/a.height,I:tex(a,gl.RGB),Z:tex(z,gl.LUMINANCE)})};
 /* قص الصورة على مقاس الشاشة، ومكان الاسم */
-const fit=(i,ra,W,H)=>{const [fx,fy]=SC[i],R=W/H,w=Math.min(1,R/ra),h=Math.min(1,ra/R),k=.96;return{S:[w*k,h*k],O:[Math.max(.02*w,Math.min(1-w*k-.02*w,(wide.matches?fx:(fx+SC[i][2])/2)-w*k/2)),.02*h+(1-h)*fy]}};
-function name(x,i,f,W,H){const [,,nx,ny,c,sc]=SC[i],t=MONTHS[i].n,ph_=W<=H*1.2,mx=ph_?[.62,.76,.8,.74,.6,.5,.64,.86,.86,.8,.86,.86][i]:.6;x.font='700 100px Saudi';const w=x.measureText(t).width,z=Math.min(W*mx/w*100,H*.47*sc),hw=w*z/200,mg=W*.03;
- x.font=`700 ${z}px Saudi`;x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle=c;const X=Math.max(hw+mg,Math.min(W-hw-mg,(nx-f.O[0])/f.S[0]*W)),Yy=Math.max(z*(/^أ/.test(t)?1.04:.84)+(ph_?H*.1:0),(ny-f.O[1])/f.S[1]*H+z*.3);x.fillText(t,X,Yy)}
+const UP=[.17,.07,.02,.06,.17,.05,.1,0,0,.03,0,0]; // الجوال: سماء إضافية معكوسة فوق الصورة
+const fit=(i,ra,W,H)=>{const [fx,fy]=SC[i],R=W/H,w=Math.min(1,R/ra),h=Math.min(1,ra/R),k=.96;return{S:[w*k,h*k],O:[Math.max(.02*w,Math.min(1-w*k-.02*w,(wide.matches?fx:(fx+SC[i][2])/2)-w*k/2)),.02*h+(1-h)*fy-(wide.matches?0:UP[i])]}};
+function name(x,i,f,W,H){const [,,nx,ny,c,sc]=SC[i],t=MONTHS[i].n,ph_=W<=H*1.2,mx=ph_?[.54,.76,.8,.74,.6,.5,.56,.86,.86,.8,.86,.86][i]:.6;x.font='700 100px Saudi';const w=x.measureText(t).width,z=Math.min(W*mx/w*100,H*.47*sc),hw=w*z/200,mg=W*.03;
+ x.font=`700 ${z}px Saudi`;x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle=c;const X=Math.max(hw+mg,Math.min(W-hw-mg,(nx-f.O[0])/f.S[0]*W)),Yy=Math.max(z*(/^أ/.test(t)?1.04:.84)+(ph_?H*.1:0),(ny-(ph_?[.03,0,0,0,0,0,.03][i]||0:0)-f.O[1])/f.S[1]*H+z*.3);x.fillText(t,X,Yy)}
 function ntex(i){const k=i+'|'+cv.width+'|'+cv.height;if(NT[i]?.k===k)return NT[i].t;if(NT[i])gl.deleteTexture(NT[i].t);const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;name(c.getContext('2d'),i,fit(i,TX[i].d.a,cv.width,cv.height),c.width,c.height);
  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);const t=tex(c,gl.RGBA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);NT[i]={k,t};return t}
 let now_=-1,old=-1,ts=0,mx=0,my=0,cx=0,cy=0,vis=true,want=-1,lt=0;const DUR=1500,eo=t=>1-Math.pow(1-t,3),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -168,10 +169,10 @@ async function save(name,data,b){try{if(DL)await DL.save({filename:name,data});e
 const pic=u=>new Promise((r,j)=>{const x=new Image;x.onload=()=>r(x);x.onerror=j;x.src=u});
 async function wall(i,W,H){const m=MONTHS[i],tall=H>W,c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=H;
  const [im,zz,lg]=await Promise.all([pic(`img/${p2(i+1)}.jpg`),pic(`img/z${p2(i+1)}.jpg`),pic('../v2/logo.svg'),document.fonts.load('700 50px Saudi','يناير 1'),document.fonts.load('400 30px Th','أحد')]);
- x.fillStyle='#fff';x.fillRect(0,0,W,H);const bh=Math.round(H*(tall?.62:.8)),[fx,fy,nx]=SC[i],ra=im.width/im.height,R=W/bh,w=Math.min(1,R/ra),h=Math.min(1,ra/R),O=[Math.max(0,Math.min(1-w,(tall?(fx+nx)/2:fx)-w/2)),(1-h)*fy],dr=(g,s,oy,hh)=>g.drawImage(s,O[0]*s.width,oy+O[1]*hh,w*s.width,h*hh,0,0,W,bh);
- dr(x,im,0,im.height);name(x,i,{O:[O[0],O[1]-(tall?.06*h:0)],S:[w,h]},W,bh);
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);const bh=Math.round(H*(tall?.62:.8)),[fx,fy,nx]=SC[i],ra=im.width/im.height,R=W/bh,w=Math.min(1,R/ra),h=Math.min(1,ra/R),O=[Math.max(0,Math.min(1-w,(tall?(fx+nx)/2:fx)-w/2)),(1-h)*fy-(tall?Math.max(.08,UP[i]):0)],dr=(g,s)=>{const X=-O[0]/w*W,T=-O[1]/h*bh,A=W/w,B=bh/h;g.drawImage(s,X,T,A,B);if(T>0){g.save();g.translate(0,T+1);g.scale(1,-1);g.drawImage(s,X,0,A,B);g.restore()}};
+ x.save();x.beginPath();x.rect(0,0,W,bh);x.clip();dr(x,im);x.restore();name(x,i,{O,S:[w,h]},W,bh);
  const a=document.createElement('canvas'),y=a.getContext('2d',{willReadFrequently:true}),hz=zz.height/2;a.width=zz.width;a.height=hz;y.drawImage(zz,0,hz,zz.width,hz,0,0,zz.width,hz);const q=y.getImageData(0,0,a.width,hz);for(let k=0;k<q.data.length;k+=4)q.data[k+3]=q.data[k];y.putImageData(q,0,0);
- const f=document.createElement('canvas'),g=f.getContext('2d');f.width=W;f.height=bh;dr(g,a,0,hz);g.globalCompositeOperation='source-in';dr(g,im,0,im.height);x.drawImage(f,0,0);
+ const f=document.createElement('canvas'),g=f.getContext('2d');f.width=W;f.height=bh;dr(g,a);g.globalCompositeOperation='source-in';dr(g,im);x.drawImage(f,0,0);
  const F=(z,v=700,n='Saudi')=>x.font=`${v} ${z}px ${n}`;x.direction='rtl';x.textAlign='center';const o=wd(i,1),N=m.h.length,gx=W*(tall?.07:.04),gw=W-2*gx,cw=gw/(tall?7:N),ch=tall?cw*.7:H*.105,top=tall?bh+H*.04:bh+H*.03;
  if(tall){x.fillStyle='#6B5A80';WD.forEach((d,k)=>{F(cw*.19,400,'Th');x.fillText(d.replace('ال',''),gx+gw-(k+.5)*cw,top-cw*.06)})}
  m.h.forEach((v,k)=>{const n=tall?o+k:k,X=gx+gw-((tall?n%7:n)+1)*cw,T=top+(tall?cw*.08+Math.floor(n/7)*ch:0),e=m.ev.filter(b=>b.d===k+1),big=e.some(b=>b.k==='s'),j=cw*.05,u=tall?cw:cw*1.15;
